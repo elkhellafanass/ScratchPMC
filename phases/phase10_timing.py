@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
@@ -9,6 +10,9 @@ import time
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def sigmoid(x):
@@ -176,8 +180,8 @@ ax.set_xticks(x); ax.set_xticklabels(labels)
 ax.set_title("Numpy vs Keras : coût d'entraînement comparé")
 ax.legend()
 plt.tight_layout()
-plt.savefig("phase10_timing.png", dpi=100, bbox_inches='tight')
-print("\nBarplot sauvegardé : phase10_timing.png")
+plt.savefig(OUTPUT_DIR / "phase10_timing.png", dpi=100, bbox_inches='tight')
+print(f"\nBarplot sauvegardé : {OUTPUT_DIR / 'phase10_timing.png'}")
 
 # ---- Cas limite : EPOCHS=10, le facteur d'accélération doit rester stable ----
 print("\n=== Cas limite : EPOCHS=10 sur le dataset large ===")
@@ -227,8 +231,8 @@ plt.plot(sizes, ratios, marker='o')
 plt.axhline(1.0, color='gray', linestyle='--', linewidth=1)
 plt.xlabel("n_samples"); plt.ylabel("Temps Keras / Temps numpy (>1 = Keras plus lent)")
 plt.title("Keras vs numpy full-batch selon la taille du dataset (CPU only)")
-plt.savefig("phase10_scaling.png", dpi=100, bbox_inches='tight')
-print("Plot sauvegardé : phase10_scaling.png")
+plt.savefig(OUTPUT_DIR / "phase10_scaling.png", dpi=100, bbox_inches='tight')
+print(f"Plot sauvegardé : {OUTPUT_DIR / 'phase10_scaling.png'}")
 print(
     "Sur CPU et pour ce tout petit réseau, Keras (mini-batches, overhead TF par step) "
     "reste plus lent que le numpy full-batch sur toute la plage testée (10k à 100k "

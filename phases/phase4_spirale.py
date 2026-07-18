@@ -1,7 +1,11 @@
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def generate_spiral(n_points=200, noise=0.1, seed=42):
@@ -117,9 +121,9 @@ W1, b1, W2, b2, W3, b3, losses, y_pred = train_spiral(X, y, hidden1=64, hidden2=
 acc_normal = np.mean((y_pred > 0.5) == y)
 print(f"\nLoss finale : {losses[-1]:.4f}")
 print(f"Accuracy finale : {acc_normal:.2%}")
-plot_boundary(X, y, W1, b1, W2, b2, W3, b3, losses, "phase4_spirale.png",
+plot_boundary(X, y, W1, b1, W2, b2, W3, b3, losses, OUTPUT_DIR / "phase4_spirale.png",
               "Frontière de décision (2-64-64-1)")
-print("Plot sauvegardé : phase4_spirale.png")
+print(f"Plot sauvegardé : {OUTPUT_DIR / 'phase4_spirale.png'}")
 
 # Cas limite : architecture 2-2-1 (underfitting délibéré)
 print("\n=== Cas limite : réseau 2-2-1 (underfitting délibéré) ===")
@@ -128,9 +132,9 @@ W1s, b1s, W2s, b2s, W3s, b3s, losses_small, y_pred_small = train_spiral(
 acc_small = np.mean((y_pred_small > 0.5) == y)
 print(f"Loss finale (2-2-1)   : {losses_small[-1]:.4f}   | Accuracy : {acc_small:.2%}")
 print(f"Loss finale (2-64-64-1): {losses[-1]:.4f}   | Accuracy : {acc_normal:.2%}")
-plot_boundary(X, y, W1s, b1s, W2s, b2s, W3s, b3s, losses_small, "phase4_spirale_underfit.png",
+plot_boundary(X, y, W1s, b1s, W2s, b2s, W3s, b3s, losses_small, OUTPUT_DIR / "phase4_spirale_underfit.png",
               "Frontière de décision (2-2-1, underfitting)")
-print("Plot sauvegardé : phase4_spirale_underfit.png (frontière nettement moins fine)")
+print(f"Plot sauvegardé : {OUTPUT_DIR / 'phase4_spirale_underfit.png'} (frontière nettement moins fine)")
 
 # Scénario adversarial : noise=0.5 (fort bruit)
 print("\n=== Scénario adversarial : noise=0.5 ===")

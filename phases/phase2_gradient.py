@@ -1,7 +1,11 @@
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 X = np.array([[0.2, 0.1], [0.8, 0.9], [0.3, 0.7], [0.9, 0.2]])
 y = np.array([0, 1, 1, 0])
@@ -53,8 +57,8 @@ plt.plot(losses)
 plt.xlabel("Epoch")
 plt.ylabel("Loss BCE")
 plt.title("Convergence du neurone unique")
-plt.savefig("phase2_loss_curve.png", dpi=100, bbox_inches='tight')
-print(f"\nCourbe sauvegardée : phase2_loss_curve.png")
+plt.savefig(OUTPUT_DIR / "phase2_loss_curve.png", dpi=100, bbox_inches='tight')
+print(f"\nCourbe sauvegardée : {OUTPUT_DIR / 'phase2_loss_curve.png'}")
 print(f"Loss finale : {losses[-1]:.4f}")
 
 # Cas limite : learning_rate = 0. La loss ne doit pas bouger.

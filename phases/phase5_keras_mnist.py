@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
@@ -5,6 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import time
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 (X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
 
@@ -48,8 +52,8 @@ axes[0].set_title("Loss"); axes[0].legend()
 axes[1].plot(history.history['accuracy'], label='train')
 axes[1].plot(history.history['val_accuracy'], label='val')
 axes[1].set_title("Accuracy"); axes[1].legend()
-plt.savefig("phase5_mnist_curves.png", dpi=100, bbox_inches='tight')
-print("Courbes sauvegardées : phase5_mnist_curves.png")
+plt.savefig(OUTPUT_DIR / "phase5_mnist_curves.png", dpi=100, bbox_inches='tight')
+print(f"Courbes sauvegardées : {OUTPUT_DIR / 'phase5_mnist_curves.png'}")
 
 # ---- Cas limite : epochs=0 ----
 print("\n=== Cas limite : epochs=0 ===")

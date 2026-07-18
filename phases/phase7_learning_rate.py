@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
@@ -5,6 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import time
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 (X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
 X_train = X_train.reshape(-1, 784).astype('float32') / 255.0
@@ -60,8 +64,8 @@ for label, val_losses in histories.items():
 plt.xlabel("Epoch"); plt.ylabel("Val Loss")
 plt.title("Impact du learning rate sur la convergence (MNIST)")
 plt.legend(); plt.yscale('log')
-plt.savefig("phase7_lr_curve.png", dpi=100, bbox_inches='tight')
-print("\nCourbe sauvegardée : phase7_lr_curve.png")
+plt.savefig(OUTPUT_DIR / "phase7_lr_curve.png", dpi=100, bbox_inches='tight')
+print(f"\nCourbe sauvegardée : {OUTPUT_DIR / 'phase7_lr_curve.png'}")
 
 # ---- Cas limite : delta loss pour lr=1e-7 ----
 print("\n=== Cas limite : lr=1e-7, delta loss epoch 1 -> epoch 10 ===")

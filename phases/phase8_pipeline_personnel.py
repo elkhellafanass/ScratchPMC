@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
@@ -8,6 +9,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import time
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 # ---- 1. Chargement ----
 data = load_breast_cancer()
@@ -141,8 +145,8 @@ axes[1].set_ylabel("Test accuracy")
 axes[1].set_title("Accuracy comparée")
 axes[1].set_ylim(0, 1)
 plt.tight_layout()
-plt.savefig("phase8_comparaison.png", dpi=100, bbox_inches='tight')
-print("Plot sauvegardé : phase8_comparaison.png")
+plt.savefig(OUTPUT_DIR / "phase8_comparaison.png", dpi=100, bbox_inches='tight')
+print(f"Plot sauvegardé : {OUTPUT_DIR / 'phase8_comparaison.png'}")
 
 # ---- Cas limite : données manquantes (zéros injectés + imputation médiane) ----
 # Un seul feature corrompu à 15% est absorbé sans dommage par ce dataset très redondant

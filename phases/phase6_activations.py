@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
@@ -5,6 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import time
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 (X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
 X_train = X_train.reshape(-1, 784).astype('float32') / 255.0
@@ -64,8 +68,8 @@ for activation, val_losses in histories.items():
 plt.xlabel("Epoch"); plt.ylabel("Val Loss")
 plt.title("Convergence selon la fonction d'activation (MNIST)")
 plt.legend()
-plt.savefig("phase6_activations_curve.png", dpi=100, bbox_inches='tight')
-print("\nCourbe sauvegardée : phase6_activations_curve.png")
+plt.savefig(OUTPUT_DIR / "phase6_activations_curve.png", dpi=100, bbox_inches='tight')
+print(f"\nCourbe sauvegardée : {OUTPUT_DIR / 'phase6_activations_curve.png'}")
 
 # ---- Cas limite : activation "linear" (aucune activation sur les couches cachées) ----
 print("\n=== Cas limite : pas d'activation (linéaire) sur les couches cachées ===")

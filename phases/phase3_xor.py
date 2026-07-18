@@ -1,7 +1,11 @@
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 X_xor = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
 y_xor = np.array([0, 1, 1, 0])
@@ -82,8 +86,8 @@ plt.figure(figsize=(8, 6))
 plt.contourf(xx, yy, z2g, alpha=0.4, cmap='RdBu')
 plt.scatter(X_xor[:, 0], X_xor[:, 1], c=y_xor, s=100, cmap='RdBu', edgecolors='k')
 plt.title("XOR : frontière de décision du réseau 2-2-1")
-plt.savefig("phase3_xor_boundary.png", dpi=100, bbox_inches='tight')
-print("Plot sauvegardé : phase3_xor_boundary.png")
+plt.savefig(OUTPUT_DIR / "phase3_xor_boundary.png", dpi=100, bbox_inches='tight')
+print(f"Plot sauvegardé : {OUTPUT_DIR / 'phase3_xor_boundary.png'}")
 
 # Cas limite : couche cachée réduite à 1 seul neurone (2-1-1)
 print("\n=== Cas limite : réseau 2-1-1 (1 seul neurone caché) ===")

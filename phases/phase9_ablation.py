@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
@@ -5,6 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import time
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 (X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
 X_train = X_train.reshape(-1, 784).astype('float32') / 255.0
@@ -76,8 +80,8 @@ for i in range(len(depths)):
         ax.text(j, i, f"{acc_grid[i, j]:.3f}", ha='center', va='center', fontsize=9)
 plt.colorbar(im)
 plt.tight_layout()
-plt.savefig("phase9_ablation_heatmap.png", dpi=100, bbox_inches='tight')
-print("\nHeatmap sauvegardée : phase9_ablation_heatmap.png")
+plt.savefig(OUTPUT_DIR / "phase9_ablation_heatmap.png", dpi=100, bbox_inches='tight')
+print(f"\nHeatmap sauvegardée : {OUTPUT_DIR / 'phase9_ablation_heatmap.png'}")
 
 # ---- Point de rendements décroissants ----
 lightest_97 = min(
